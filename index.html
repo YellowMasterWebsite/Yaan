@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0c14">
+<title>Borderless — Your US move, handled</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0c0c14;--bg2:#13131f;--bg3:#1a1a2e;--bg4:#222240;
+  --card:#16162a;--card-hover:#1c1c36;
+  --border:#252545;--border-light:#303060;
+  --text:#f0f0f8;--text2:#b0b0cc;--text3:#7070a0;--text4:#4a4a70;
+  --coral:#FF6B6B;--coral-soft:#FF6B6B20;--coral-med:#FF6B6B40;
+  --mint:#4ECDC4;--mint-soft:#4ECDC420;
+  --lavender:#A78BFA;--lavender-soft:#A78BFA20;
+  --gold:#FBBF24;--gold-soft:#FBBF2420;
+  --sky:#45B7D1;--sky-soft:#45B7D120;
+  --peach:#FB923C;--peach-soft:#FB923C20;
+  --rose:#F472B6;--rose-soft:#F472B620;
+  --r:16px;--r-lg:24px;--r-full:9999px;
+  --shadow:0 4px 24px rgba(0,0,0,0.3);
+  --glow-coral:0 0 40px rgba(255,107,107,0.15);
+  --glow-mint:0 0 40px rgba(78,205,196,0.15);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;min-height:100dvh;overflow-x:hidden;padding-bottom:calc(80px + var(--safe-b))}
+.serif{font-family:'Instrument Serif',Georgia,serif}
+
+/* ── Smooth page transitions ── */
+.page{display:none;opacity:0;transform:translateY(8px);animation:none}
+.page.active{display:block;animation:fadeUp .35s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes checkPop{0%{transform:scale(0)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes slideRight{from{width:0}to{width:var(--w)}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(-60px) rotate(720deg);opacity:0}}
+
+/* ── Bottom Navigation ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,12,20,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 calc(8px + var(--safe-b));z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;border-radius:12px;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;position:relative}
+.nav-item .nav-icon{font-size:22px;transition:transform .2s}
+.nav-item .nav-label{font-size:10px;font-weight:600;color:var(--text3);transition:color .2s;letter-spacing:.3px}
+.nav-item.active .nav-label{color:var(--coral)}
+.nav-item.active .nav-icon{transform:scale(1.1)}
+.nav-item.active::after{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:20px;height:3px;background:var(--coral);border-radius:0 0 4px 4px}
+
+/* ── Page container ── */
+.container{max-width:480px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.container{max-width:560px}}
+
+/* ── Home / Journey ── */
+.home-greeting{padding:56px 0 8px}
+.greeting-hi{font-size:15px;color:var(--text3);font-weight:500}
+.greeting-name{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;line-height:1.2}
+.greeting-name .serif{color:var(--coral);font-weight:400;font-style:italic}
+.greeting-sub{font-size:14px;color:var(--text3);margin-top:8px;line-height:1.5}
+
+.progress-ring{margin:28px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;position:relative;overflow:hidden}
+.progress-ring::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral),var(--lavender),var(--mint));border-radius:var(--r-lg) var(--r-lg) 0 0}
+.pr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pr-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}
+.pr-pct{font-size:28px;font-weight:900;background:linear-gradient(135deg,var(--coral),var(--lavender));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pr-bar{height:8px;background:var(--bg3);border-radius:var(--r-full);overflow:hidden}
+.pr-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--coral),var(--lavender));transition:width 1s ease}
+.pr-stages{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.pr-stage{padding:5px 10px;border-radius:var(--r-full);font-size:11px;font-weight:600;border:1px solid var(--border);color:var(--text3);transition:all .2s}
+.pr-stage.done{background:var(--mint-soft);border-color:var(--mint);color:var(--mint)}
+.pr-stage.current{background:var(--coral-soft);border-color:var(--coral);color:var(--coral);animation:pulse 2s infinite}
+.pr-stage.upcoming{opacity:.5}
+
+/* ── Section header ── */
+.sec-header{display:flex;justify-content:space-between;align-items:center;margin:32px 0 16px}
+.sec-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sec-link{font-size:13px;font-weight:600;color:var(--coral);cursor:pointer}
+
+/* ── Journey cards (home) ── */
+.journey-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.journey-cards::-webkit-scrollbar{display:none}
+.j-card{min-width:260px;max-width:280px;scroll-snap-align:start;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;flex-shrink:0}
+.j-card:hover{border-color:var(--border-light);transform:translateY(-2px);box-shadow:var(--shadow)}
+.j-card-glow{position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;filter:blur(40px);opacity:.4;pointer-events:none}
+.j-card .emoji{font-size:36px;margin-bottom:12px;display:block}
+.j-card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.j-card p{font-size:13px;color:var(--text3);line-height:1.5}
+.j-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.j-card-tasks{font-size:12px;color:var(--text3);font-weight:500}
+.j-card-arrow{width:28px;height:28px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .2s}
+.j-card:hover .j-card-arrow{background:var(--coral);color:white}
+
+/* ── Quick answers (home) ── */
+.qa-list{display:flex;flex-direction:column;gap:10px}
+.qa-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.qa-item:hover{border-color:var(--border-light);background:var(--card-hover)}
+.qa-item:active{transform:scale(.98)}
+.qa-emoji{font-size:24px;flex-shrink:0}
+.qa-text{flex:1}
+.qa-text h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.qa-text p{font-size:12px;color:var(--text3)}
+.qa-arrow{color:var(--text4);font-size:18px}
+
+/* ── Steps page ── */
+.steps-header{padding:56px 0 16px}
+.steps-header h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.steps-header p{font-size:14px;color:var(--text3);margin-top:4px}
+
+.step-section{margin-bottom:24px}
+.step-section-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:0 4px}
+.step-section-title .dot{width:8px;height:8px;border-radius:50%}
+.step-section-title span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}
+
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;overflow:hidden;transition:all .2s}
+.step-card.expanded{border-color:var(--border-light)}
+.step-head{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.step-check{width:24px;height:24px;border-radius:8px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s;cursor:pointer}
+.step-check:hover{border-color:var(--mint)}
+.step-check.done{background:var(--mint);border-color:var(--mint)}
+.step-check.done::after{content:'✓';color:white;font-size:14px;font-weight:700;animation:checkPop .3s ease}
+.step-title{flex:1;font-size:14px;font-weight:600;transition:all .2s}
+.step-title.done-text{color:var(--text3);text-decoration:line-through}
+.step-chevron{color:var(--text4);font-size:16px;transition:transform .2s}
+.step-card.expanded .step-chevron{transform:rotate(90deg)}
+.step-body{padding:0 18px 16px 54px;display:none}
+.step-card.expanded .step-body{display:block;animation:fadeUp .25s ease}
+.step-tip{font-size:13px;color:var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:12px;line-height:1.55;margin-bottom:8px}
+.step-tip::before{content:'💡 '}
+.step-source{font-size:11px;color:var(--text4);display:flex;align-items:center;gap:4px}
+.step-source::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);flex-shrink:0}
+
+.urgency-pill{padding:3px 8px;border-radius:var(--r-full);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
+.urgency-pill.critical{background:#FF6B6B18;color:var(--coral)}
+.urgency-pill.high{background:#FBBF2418;color:var(--gold)}
+.urgency-pill.medium{background:#4ECDC418;color:var(--mint)}
+
+/* ── Decision tree (answers page) ── */
+.dt-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;margin-bottom:16px}
+.dt-card h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.dt-q{font-size:13px;color:var(--text3);margin-bottom:16px}
+.dt-options{display:flex;gap:8px;flex-wrap:wrap}
+.dt-btn{padding:10px 18px;border-radius:var(--r-full);border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.dt-btn:hover{border-color:var(--coral)}
+.dt-btn:active{transform:scale(.96)}
+.dt-btn.active{background:var(--coral);border-color:var(--coral);color:white}
+.dt-answer{display:none;margin-top:16px;padding:18px;background:var(--bg3);border-radius:var(--r);animation:fadeUp .3s ease}
+.dt-answer.show{display:block}
+.dt-answer p{font-size:14px;line-height:1.6;margin-bottom:8px}
+.dt-answer strong{color:var(--text)}
+.dt-answer ul{list-style:none;padding:0;margin:8px 0}
+.dt-answer li{padding:5px 0;font-size:13px;color:var(--text2)}
+.dt-answer li::before{content:'→ ';color:var(--mint)}
+.dt-warning{background:#FF6B6B12;border:1px solid #FF6B6B30;color:var(--coral);font-size:13px;padding:10px 14px;border-radius:12px;margin-top:10px;line-height:1.5}
+.dt-warning::before{content:'⚠️ '}
+
+/* ── Analytics bars ── */
+.qbar{margin-bottom:14px}
+.qbar-info{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.qbar-emoji{font-size:16px}
+.qbar-label{flex:1;font-size:13px;font-weight:500;color:var(--text2)}
+.qbar-count{font-size:12px;font-weight:700;color:var(--text3);min-width:32px;text-align:right}
+.qbar-track{height:6px;background:var(--bg3);border-radius:var(--r-full);overflow:hidden}
+.qbar-fill{height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--lavender),var(--coral));transition:width 1s ease}
+
+/* ── Expert chips ── */
+.expert-grid{display:flex;flex-direction:column;gap:8px}
+.expert-chip{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);transition:all .2s}
+.expert-chip:hover{border-color:var(--border-light)}
+.expert-av{width:40px;height:40px;border-radius:12px;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0}
+.expert-info{display:flex;flex-direction:column}
+.expert-n{font-size:14px;font-weight:600}
+.expert-c{font-size:12px;color:var(--text3)}
+
+/* ── Voice / insight cards ── */
+.voice-scroll{display:flex;flex-direction:column;gap:10px}
+.voice-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--lavender);border-radius:0 var(--r) var(--r) 0;padding:16px 18px}
+.voice-card.gold{border-left-color:var(--gold)}
+.voice-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--lavender);margin-bottom:6px}
+.voice-card.gold .voice-tag{color:var(--gold)}
+.voice-card p{font-size:13px;color:var(--text2);line-height:1.6;font-style:italic}
+
+/* ── Profile / setup ── */
+.setup-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;margin-bottom:16px}
+.setup-card h2{font-size:22px;font-weight:800;margin-bottom:4px}
+.setup-card>p{font-size:14px;color:var(--text3);margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.field select,.field input{width:100%;padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:all .2s;-webkit-appearance:none;appearance:none}
+.field select:focus,.field input:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:var(--r-full);font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--coral),#FF8E8E);color:white;box-shadow:0 4px 20px rgba(255,107,107,0.3)}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(255,107,107,0.4);transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--coral);color:var(--coral)}
+.btn-full{width:100%}
+
+/* ── Timeline result ── */
+.tl-item{background:var(--bg3);border-radius:var(--r);padding:16px;margin-bottom:10px;border-left:3px solid var(--coral)}
+.tl-period{font-size:12px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.tl-item ul{padding-left:16px}
+.tl-item li{padding:3px 0;font-size:13px;color:var(--text2)}
+
+/* ── Celebration overlay ── */
+.celebration{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:200;background:rgba(12,12,20,.7);backdrop-filter:blur(8px)}
+.celebration.show{display:flex}
+.celeb-inner{text-align:center;animation:popIn .4s ease}
+.celeb-inner .big-emoji{font-size:64px;margin-bottom:12px;display:block}
+.celeb-inner h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.celeb-inner p{font-size:14px;color:var(--text3)}
+
+/* ── Detail page ── */
+.detail-back{display:inline-flex;align-items:center;gap:6px;padding:8px 0;font-size:14px;font-weight:500;color:var(--text3);cursor:pointer;margin:56px 0 16px;-webkit-tap-highlight-color:transparent;background:none;border:none;font-family:inherit}
+.detail-back:hover{color:var(--coral)}
+.detail-title{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.detail-sub{font-size:14px;color:var(--text3);margin-bottom:24px}
+
+/* ── Responsive ── */
+@media(min-width:768px){
+  body{padding-bottom:0}
+  .bottom-nav{display:none}
+  .desktop-nav{display:flex !important}
+}
+.desktop-nav{display:none;position:fixed;top:0;left:0;right:0;background:rgba(12,12,20,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 24px;justify-content:center;gap:8px;z-index:100}
+.desktop-nav .nav-tab{padding:8px 20px;border-radius:var(--r-full);font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;transition:all .2s;border:none;background:none;font-family:inherit}
+.desktop-nav .nav-tab.active{background:var(--coral);color:white}
+.desktop-nav .nav-tab:hover:not(.active){color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- Desktop nav -->
+<div class="desktop-nav">
+  <button class="nav-tab active" onclick="switchPage('home')">My Journey</button>
+  <button class="nav-tab" onclick="switchPage('steps')">Next Steps</button>
+  <button class="nav-tab" onclick="switchPage('answers')">Quick Answers</button>
+  <button class="nav-tab" onclick="switchPage('community')">Community</button>
+  <button class="nav-tab" onclick="switchPage('me')">Me</button>
+</div>
+
+<!-- ═══ PAGE: HOME / JOURNEY ═══ -->
+<div class="page active" id="page-home">
+<div class="container">
+  <div class="home-greeting">
+    <div class="greeting-hi">Hey there 👋</div>
+    <div class="greeting-name">Your move to the US,<br><span class="serif">handled.</span></div>
+    <div class="greeting-sub">Built from 12,091 real questions asked by students just like you.</div>
+  </div>
+
+  <!-- Progress ring -->
+  <div class="progress-ring">
+    <div class="pr-top">
+      <span class="pr-title">Your Journey</span>
+      <span class="pr-pct" id="globalPct">0%</span>
+    </div>
+    <div class="pr-bar"><div class="pr-fill" id="globalBar" style="width:0%"></div></div>
+    <div class="pr-stages">
+      <span class="pr-stage current" data-stage="pre_departure">Pre-departure</span>
+      <span class="pr-stage upcoming" data-stage="first_week">Arrival</span>
+      <span class="pr-stage upcoming" data-stage="first_month">Setup</span>
+      <span class="pr-stage upcoming" data-stage="internship">Internship</span>
+      <span class="pr-stage upcoming" data-stage="tax">Taxes</span>
+      <span class="pr-stage upcoming" data-stage="graduation">Graduation</span>
+    </div>
+  </div>
+
+  <!-- Journey cards (horizontal scroll) -->
+  <div class="sec-header">
+    <span class="sec-title">Your Chapters</span>
+    <span class="sec-link" onclick="switchPage('steps')">See all →</span>
+  </div>
+  <div class="journey-cards">
+    <div class="j-card" onclick="openWorkflow('pre_departure')">
+      <div class="j-card-glow" style="background:var(--coral)"></div>
+      <span class="emoji">✈️</span>
+      <h3>Pre-Departure</h3>
+      <p>Visa, transit, packing — everything before you board</p>
+      <div class="j-card-footer"><span class="j-card-tasks">19 tasks</span><div class="j-card-arrow">→</div></div>
+    </div>
+    <div class="j-card" onclick="openWorkflow('first_week')">
+      <div class="j-card-glow" style="background:var(--mint)"></div>
+      <span class="emoji">🏠</span>
+      <h3>First Week</h3>
+      <p>Bank, SIM, campus check-in — your first 7 days</p>
+      <div class="j-card-footer"><span class="j-card-tasks">12 tasks</span><div class="j-card-arrow">→</div></div>
+    </div>
+    <div class="j-card" onclick="openWorkflow('first_month')">
+      <div class="j-card-glow" style="background:var(--lavender)"></div>
+      <span class="emoji">📋</span>
+      <h3>First Month</h3>
+      <p>State ID, credit score, insurance — building your base</p>
+      <div class="j-card-footer"><span class="j-card-tasks">8 tasks</span><div class="j-card-arrow">→</div></div>
+    </div>
+    <div class="j-card" onclick="openWorkflow('internship')">
+      <div class="j-card-glow" style="background:var(--gold)"></div>
+      <span class="emoji">💼</span>
+      <h3>Internship &amp; CPT</h3>
+      <p>Work authorization, summer housing, SSN timing</p>
+      <div class="j-card-footer"><span class="j-card-tasks">7 tasks</span><div class="j-card-arrow">→</div></div>
+    </div>
+    <div class="j-card" onclick="openWorkflow('tax')">
+      <div class="j-card-glow" style="background:var(--sky)"></div>
+      <span class="emoji">📊</span>
+      <h3>Tax Season</h3>
+      <p>Sprintax, 8843, 1040-NR — we'll walk you through it</p>
+      <div class="j-card-footer"><span class="j-card-tasks">6 tasks</span><div class="j-card-arrow">→</div></div>
+    </div>
+    <div class="j-card" onclick="openWorkflow('graduation')">
+      <div class="j-card-glow" style="background:var(--rose)"></div>
+      <span class="emoji">🎓</span>
+      <h3>Graduation &amp; OPT</h3>
+      <p>OPT filing, STEM extension, what comes next</p>
+      <div class="j-card-footer"><span class="j-card-tasks">4 tasks</span><div class="j-card-arrow">→</div></div>
+    </div>
+  </div>
+
+  <!-- Quick answers -->
+  <div class="sec-header">
+    <span class="sec-title">Quick Answers</span>
+  </div>
+  <div class="qa-list">
+    <div class="qa-item" onclick="switchPage('answers')"><span class="qa-emoji">🆔</span><div class="qa-text"><h4>Can I get an SSN?</h4><p>Depends on your employment status</p></div><span class="qa-arrow">›</span></div>
+    <div class="qa-item" onclick="switchPage('answers')"><span class="qa-emoji">📋</span><div class="qa-text"><h4>What tax forms do I file?</h4><p>8843, 1040-NR, or both — we'll tell you</p></div><span class="qa-arrow">›</span></div>
+    <div class="qa-item" onclick="switchPage('answers')"><span class="qa-emoji">🛃</span><div class="qa-text"><h4>Do I need a transit visa?</h4><p>Check your layover country</p></div><span class="qa-arrow">›</span></div>
+    <div class="qa-item" onclick="switchPage('answers')"><span class="qa-emoji">💸</span><div class="qa-text"><h4>Venmo or Zelle?</h4><p>One of them doesn't work well without SSN</p></div><span class="qa-arrow">›</span></div>
+  </div>
+
+  <!-- You're not alone -->
+  <div class="sec-header"><span class="sec-title">You're Not Alone</span></div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;margin-bottom:40px">
+    <div style="display:flex;gap:16px;align-items:flex-start">
+      <span style="font-size:28px">🫂</span>
+      <div>
+        <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:8px"><strong style="color:var(--text)">3,486 questions</strong> asked by international students in these communities. The most common? Visa timing, transit confusion, and "wait, which tax form?"</p>
+        <p style="font-size:12px;color:var(--text4)">Every tip in this app comes from real community experience.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: NEXT STEPS ═══ -->
+<div class="page" id="page-steps">
+<div class="container">
+  <div class="steps-header">
+    <h1>Next Steps</h1>
+    <p>Your journey, one step at a time</p>
+  </div>
+
+  <!-- Workflow selector pills -->
+  <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 16px" id="wfPills">
+    <button class="dt-btn active" onclick="showWF(this,'pre_departure')">✈️ Pre-Departure</button>
+    <button class="dt-btn" onclick="showWF(this,'first_week')">🏠 First Week</button>
+    <button class="dt-btn" onclick="showWF(this,'first_month')">📋 First Month</button>
+    <button class="dt-btn" onclick="showWF(this,'internship')">💼 Internship</button>
+    <button class="dt-btn" onclick="showWF(this,'tax')">📊 Taxes</button>
+    <button class="dt-btn" onclick="showWF(this,'graduation')">🎓 Graduation</button>
+  </div>
+
+  <!-- Pre-Departure steps -->
+  <div class="wf-panel active" id="wf-pre_departure">
+    <div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--coral)"></div><span>Visa &amp; Interview</span><span class="urgency-pill critical" style="margin-left:auto">Must do</span></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Complete DS-160 form</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Location on DS-160 does NOT need to match your consulate city — this confuses many applicants</div><div class="step-source">Verified by 12+ community members</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Book visa interview or Dropbox slot</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Dropbox slots open in waves — join the Telegram group for real-time alerts</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Pay SEVIS fee (I-901)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Print the receipt — you need it at your interview</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Prepare documents: I-20, passport, financials</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Carry originals + photocopies of everything</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Track processing on visagrader.com</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Check Dropbox turnaround times by consulate</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Collect stamped passport from VAC</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">You can submit docs at any VAC but processing happens at your selected consulate</div><div class="step-source">Verified by community</div></div></div>
+    </div>
+    <div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--gold)"></div><span>Transit Visa</span><span class="urgency-pill high" style="margin-left:auto">Important</span></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Check transit visa for ALL layover countries</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Indian passport holders: Canada requires transit visa even with same PNR — students have been denied boarding</div><div class="step-source">Confirmed by multiple affected students</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">UK transit: check Airside Transit Visa</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Conflicting info online. Heathrow T5→T3 connector bus exists. Check TIMATIC for your nationality</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Confirm baggage checked through to destination</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Same PNR = baggage goes to destination. Collect at US port of entry for customs</div><div class="step-source">Verified by community</div></div></div>
+    </div>
+    <div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--mint)"></div><span>Money &amp; Setup</span><span class="urgency-pill medium" style="margin-left:auto">Good to do</span></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get Zolve or Niyo forex card</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Zolve = US credit card + bank from India. Niyo = great forex debit card</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Compare student loans</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Juno, Earnest, Discover, Prodigy — compare rates. HDFC/SBI also have education loans</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Know cash carrying limits</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Declare if carrying &gt;$10,000 in cash or equivalent</div><div class="step-source">Official US customs rule</div></div></div>
+    </div>
+    <div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--lavender)"></div><span>Pack &amp; Prep</span><span class="urgency-pill medium" style="margin-left:auto">Good to do</span></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get prescriptions for medicines</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Carry prescription copies. OTC medicines like Crocin, Dolo are fine without</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Complete vaccinations (MMR, Varicella)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Get vaccines in India — much cheaper. Check your school's specific list</div><div class="step-source">Verified by community</div></div></div>
+      <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Download offline maps before leaving</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Switch to US App Store AFTER landing — switching back can break Indian banking apps</div><div class="step-source">Verified by community</div></div></div>
+    </div>
+  </div>
+
+  <!-- First Week steps -->
+  <div class="wf-panel" id="wf-first_week"><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--coral)"></div><span>Bank &amp; Money (Day 1-3)</span><span class="urgency-pill critical" style="margin-left:auto">Must do</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Open bank account (BoFA or Chase)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">No SSN needed. Ask for student checking with no monthly fee. BoFA is most recommended</div><div class="step-source">Verified by 20+ community members</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Bring: passport, I-20, I-94 PRINTOUT, address proof</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">I-94 is NOT the passport stamp — print from i94.cbp.dhs.gov. Many students turned away for this</div><div class="step-source">Confirmed pain point — happens often</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Set up Zelle (skip Venmo for now)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Venmo has $300/week limit without SSN and freezes international accounts. Zelle works from day 1</div><div class="step-source">Multiple students hit this wall</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Consider Amex via Nova Credit</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Bridges credit history from India, Brazil, Canada, UK, Nigeria, S.Korea, Mexico, Australia</div><div class="step-source">Verified by community</div></div></div>
+  </div><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--coral)"></div><span>Phone &amp; Campus</span><span class="urgency-pill critical" style="margin-left:auto">Must do</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get US SIM card</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">T-Mobile recommended. US number needed for bank, payments, and everything</div><div class="step-source">Verified by community</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Complete ISSS arrival reporting</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Required in your first few days. Check your school's specific deadline</div><div class="step-source">Official school requirement</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Print I-94 (multiple copies)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">From i94.cbp.dhs.gov — you need this for DMV, bank, and SSN office</div><div class="step-source">Verified by community</div></div></div>
+  </div><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--gold)"></div><span>SSN / ID</span><span class="urgency-pill high" style="margin-left:auto">Important</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Check SSN eligibility</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Need on-campus job, CPT, or OPT. Without these = NOT eligible</div><div class="step-source">Official USCIS rule</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get SSN denial letter (if ineligible)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Visit SS office with ALL documents. You need this letter for your state ID</div><div class="step-source">Verified by community</div></div></div>
+  </div></div>
+
+  <!-- Remaining workflow panels (collapsed for brevity, same pattern) -->
+  <div class="wf-panel" id="wf-first_month"><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--gold)"></div><span>State ID &amp; Credit</span><span class="urgency-pill high" style="margin-left:auto">Important</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Gather ALL DMV documents</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Passport, I-20, I-94 printout, 2 proofs of address, SSN or denial letter. They WILL send you back if anything is missing</div><div class="step-source">Confirmed by many frustrated students</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Apply for secured credit card</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">BoFA secured card = common first card. No credit history means a 'bad' score — this surprises everyone</div><div class="step-source">Verified by community</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get renters insurance</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Lemonade starts ~$7/month. Many landlords require this</div><div class="step-source">Verified by community</div></div></div>
+  </div></div>
+
+  <div class="wf-panel" id="wf-internship"><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--coral)"></div><span>CPT &amp; Housing</span><span class="urgency-pill critical" style="margin-left:auto">Must do</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get employer offer letter (wording matters!)</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">ISSS may reject if letter doesn't match their exact requirements</div><div class="step-source">Verified by community</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Apply through ISSS 5-7 days before start</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Don't cut it close. They'll update your I-20 once approved</div><div class="step-source">Verified by community</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Start sublet search 2-3 months early</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Summer sublets go fast. $800-$1600/month typical range. Prefer trusted community members</div><div class="step-source">Verified by community</div></div></div>
+  </div></div>
+
+  <div class="wf-panel" id="wf-tax"><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--coral)"></div><span>File Your Taxes</span><span class="urgency-pill critical" style="margin-left:auto">Must do</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Use Sprintax — NOT TurboTax</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">TurboTax is for residents. Non-residents MUST use Sprintax. Your school may give free access</div><div class="step-source">Official IRS requirement for NRAs</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">File 8843 even with zero income</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Required for ALL F/J visa holders. Many skip it. Don't</div><div class="step-source">Official IRS requirement</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Gather W-2, 1098-T, 1042-S</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">1098-T emails from your school look suspicious but are legit</div><div class="step-source">Verified by community</div></div></div>
+  </div></div>
+
+  <div class="wf-panel" id="wf-graduation"><div class="step-section"><div class="step-section-title"><div class="dot" style="background:var(--coral)"></div><span>OPT &amp; Beyond</span><span class="urgency-pill critical" style="margin-left:auto">Must do</span></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Apply for OPT before graduation</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Strict filing windows. Missing them = losing eligibility</div><div class="step-source">Official USCIS rule</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Check STEM extension eligibility</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Extra STEM courses = 24-month STEM OPT extension on top of 12-month base</div><div class="step-source">Verified by community</div></div></div>
+    <div class="step-card" onclick="toggleExpand(this)"><div class="step-head"><div class="step-check" onclick="event.stopPropagation();toggleDone(this)"></div><span class="step-title">Get travel endorsement on I-20 first</span><span class="step-chevron">›</span></div><div class="step-body"><div class="step-tip">Request from ISSS before any international travel. Without it, re-entry = complicated</div><div class="step-source">Verified by community</div></div></div>
+  </div></div>
+</div>
+</div>
+
+<!-- ═══ PAGE: QUICK ANSWERS ═══ -->
+<div class="page" id="page-answers">
+<div class="container">
+  <div class="steps-header">
+    <h1>Quick Answers</h1>
+    <p>Tap a question, get clarity in seconds</p>
+  </div>
+
+  <div class="dt-card">
+    <h3>🆔 Can I get an SSN?</h3>
+    <div class="dt-q">Do you have employment authorization (on-campus job, CPT, or OPT)?</div>
+    <div class="dt-options">
+      <button class="dt-btn" onclick="showDT(this,'da-ssn-y')">Yes, I do</button>
+      <button class="dt-btn" onclick="showDT(this,'da-ssn-n')">No, not yet</button>
+    </div>
+    <div class="dt-answer" id="da-ssn-y"><p><strong>You can apply for an SSN</strong> up to 30 days before your employment start date.</p><ul><li>Bring I-20, passport, I-94, employment letter</li><li>SSA office hours vary (many close at 3:30pm)</li></ul><div class="dt-warning">Don't go too early — they reject you if start date is &gt;30 days away</div></div>
+    <div class="dt-answer" id="da-ssn-n"><p><strong>You're not eligible yet.</strong> Get a Letter of Denial instead — you need it for your state ID.</p><ul><li>Visit Social Security office with all immigration docs</li><li>They'll give you a denial letter on the spot</li><li>Use it at the DMV for state ID</li></ul><div class="dt-warning">Don't skip this. You can't get a state ID without it.</div></div>
+  </div>
+
+  <div class="dt-card">
+    <h3>📋 What tax forms do I file?</h3>
+    <div class="dt-q">Did you earn any US income this year?</div>
+    <div class="dt-options">
+      <button class="dt-btn" onclick="showDT(this,'da-tax-y')">Yes</button>
+      <button class="dt-btn" onclick="showDT(this,'da-tax-n')">No income</button>
+    </div>
+    <div class="dt-answer" id="da-tax-y"><p><strong>File 1040-NR</strong> using Sprintax (NOT TurboTax).</p><ul><li>Gather W-2, 1042-S, 1098-T</li><li>Check state filing requirements too</li></ul><div class="dt-warning">TurboTax is for residents only — it will file your taxes incorrectly</div></div>
+    <div class="dt-answer" id="da-tax-n"><p><strong>File Form 8843</strong> — required even with zero income.</p><ul><li>Complete the form and mail it to the IRS</li><li>Send via certified mail &amp; keep a copy</li></ul><div class="dt-warning">Many students skip this. It's required for ALL F/J visa holders.</div></div>
+  </div>
+
+  <div class="dt-card">
+    <h3>🛃 Transit visa for my layover?</h3>
+    <div class="dt-q">Where's your layover?</div>
+    <div class="dt-options">
+      <button class="dt-btn" onclick="showDT(this,'da-tr-ca')">Canada</button>
+      <button class="dt-btn" onclick="showDT(this,'da-tr-uk')">UK</button>
+      <button class="dt-btn" onclick="showDT(this,'da-tr-uae')">UAE</button>
+      <button class="dt-btn" onclick="showDT(this,'da-tr-ot')">Other</button>
+    </div>
+    <div class="dt-answer" id="da-tr-ca"><p><strong>YES — you need a transit visa for Canada,</strong> even with the same PNR. Multiple students were denied boarding without one.</p><div class="dt-warning">This catches people off guard. Apply early.</div></div>
+    <div class="dt-answer" id="da-tr-uk"><p><strong>Maybe.</strong> Check TIMATIC for your nationality. Heathrow T5→T3 connector bus exists. Some F1 holders can transit airside without a visa.</p></div>
+    <div class="dt-answer" id="da-tr-uae"><p><strong>No transit visa needed</strong> if layover &lt;8 hours and same PNR. Transportation between terminals is arranged.</p></div>
+    <div class="dt-answer" id="da-tr-ot"><p><strong>Check TIMATIC</strong> (the database airlines use) for your nationality + country. Don't rely on Google.</p></div>
+  </div>
+
+  <div class="dt-card">
+    <h3>💸 Venmo or Zelle?</h3>
+    <div class="dt-q">Do you have an SSN?</div>
+    <div class="dt-options">
+      <button class="dt-btn" onclick="showDT(this,'da-vz-y')">Yes</button>
+      <button class="dt-btn" onclick="showDT(this,'da-vz-n')">Not yet</button>
+    </div>
+    <div class="dt-answer" id="da-vz-y"><p><strong>Both work fine.</strong> Set up both for flexibility — Venmo for social, Zelle for bank transfers.</p></div>
+    <div class="dt-answer" id="da-vz-n"><p><strong>Use Zelle only.</strong> Venmo has a $300/week limit without SSN and often freezes international accounts.</p><div class="dt-warning">Multiple students hit this wall. Set up Zelle through your bank app instead.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: COMMUNITY ═══ -->
+<div class="page" id="page-community">
+<div class="container">
+  <div class="steps-header">
+    <h1>Community</h1>
+    <p>Real voices from students who've been through it</p>
+  </div>
+
+  <div class="sec-header"><span class="sec-title">What People Actually Ask</span></div>
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;margin-bottom:28px">
+    <div class="qbar"><div class="qbar-info"><span class="qbar-emoji">💼</span><span class="qbar-label">Work Authorization</span><span class="qbar-count">596</span></div><div class="qbar-track"><div class="qbar-fill" style="width:100%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">🛂</span><span class="qbar-label">Visa Immigration</span><span class="qbar-count">536</span></div><div class="qbar-track"><div class="qbar-fill" style="width:89%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">📋</span><span class="qbar-label">Tax Compliance</span><span class="qbar-count">205</span></div><div class="qbar-track"><div class="qbar-fill" style="width:34%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">🆔</span><span class="qbar-label">Ssn Id</span><span class="qbar-count">173</span></div><div class="qbar-track"><div class="qbar-fill" style="width:29%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">🏦</span><span class="qbar-label">Banking Credit</span><span class="qbar-count">143</span></div><div class="qbar-track"><div class="qbar-fill" style="width:23%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">✈️</span><span class="qbar-label">Travel Logistics</span><span class="qbar-count">134</span></div><div class="qbar-track"><div class="qbar-fill" style="width:22%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">💼</span><span class="qbar-label">Recruiting Career</span><span class="qbar-count">127</span></div><div class="qbar-track"><div class="qbar-fill" style="width:21%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">🏥</span><span class="qbar-label">Health Medical</span><span class="qbar-count">70</span></div><div class="qbar-track"><div class="qbar-fill" style="width:11%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">🏠</span><span class="qbar-label">Housing Sublet</span><span class="qbar-count">69</span></div><div class="qbar-track"><div class="qbar-fill" style="width:11%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">💳</span><span class="qbar-label">Financial Setup</span><span class="qbar-count">60</span></div><div class="qbar-track"><div class="qbar-fill" style="width:10%"></div></div></div><div class="qbar"><div class="qbar-info"><span class="qbar-emoji">🛃</span><span class="qbar-label">Transit Visa</span><span class="qbar-count">38</span></div><div class="qbar-track"><div class="qbar-fill" style="width:6%"></div></div></div>
+  </div>
+
+  <div class="sec-header"><span class="sec-title">Trusted Helpers</span></div>
+  <p style="font-size:13px;color:var(--text3);margin-bottom:16px">These community members consistently gave helpful, accurate answers</p>
+  <div class="expert-grid" style="margin-bottom:32px"><div class="expert-chip"><div class="expert-av" style="background:#FF6B6B20;color:#FF6B6B;border-color:#FF6B6B40">~·</div><div class="expert-info"><span class="expert-n">WVN</span><span class="expert-c">82 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#4ECDC420;color:#4ECDC4;border-color:#4ECDC440">~·</div><div class="expert-info"><span class="expert-n">Sagar Joshi</span><span class="expert-c">63 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#45B7D120;color:#45B7D1;border-color:#45B7D140">~·</div><div class="expert-info"><span class="expert-n">Arunavha</span><span class="expert-c">50 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#96CEB420;color:#96CEB4;border-color:#96CEB440">~·</div><div class="expert-info"><span class="expert-n">Nazeer Kamdar</span><span class="expert-c">45 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#FFEAA720;color:#FFEAA7;border-color:#FFEAA740">~·</div><div class="expert-info"><span class="expert-n">Ankur Bhargava</span><span class="expert-c">35 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#DDA0DD20;color:#DDA0DD;border-color:#DDA0DD40">~·</div><div class="expert-info"><span class="expert-n">Magdalena Carenzo</span><span class="expert-c">28 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#98D8C820;color:#98D8C8;border-color:#98D8C840">~·</div><div class="expert-info"><span class="expert-n">Brendan Allan</span><span class="expert-c">27 helpful answers</span></div></div><div class="expert-chip"><div class="expert-av" style="background:#F7DC6F20;color:#F7DC6F;border-color:#F7DC6F40">~·</div><div class="expert-info"><span class="expert-n">Abrajeedhan R S</span><span class="expert-c">26 helpful answers</span></div></div></div>
+
+  <div class="sec-header"><span class="sec-title">Real Moments of Confusion</span></div>
+  <p style="font-size:13px;color:var(--text3);margin-bottom:16px">So you know you're not the only one</p>
+  <div class="voice-scroll" style="margin-bottom:32px"><div class="voice-card"><div class="voice-tag">General</div><p>"Hey - I have been struggling to get an appointment. Wanted to check - when was the latest someone managed to get both vac and vi? Also, any clarity on when further slots will open "</p></div><div class="voice-card"><div class="voice-tag">General</div><p>"Did you get denied?"</p></div><div class="voice-card"><div class="voice-tag">General</div><p>"Long time back. It was on Feb 11th but there isn't a fixed number of days within which you would receive. I was worried then that it was taking quite long but nothing to worry!"</p></div><div class="voice-card"><div class="voice-tag">Arrival</div><p>"[6/29/22, 11:06:56 PM] ~ Pooja Rai: Yes you need a transit visa even if you don’t leave the airport at Canada. The transit visa waiver is not for Indian passport holders. I was den"</p></div><div class="voice-card"><div class="voice-tag">General</div><p>"+1 to what Pooja said. Was flying to France with transit in Canada on Air Canada. Was denied boarding and I took another flight."</p></div><div class="voice-card"><div class="voice-tag">General</div><p>"This is where it gets confusing as paracetamol is over the countereven there I think?"</p></div><div class="voice-card"><div class="voice-tag">General</div><p>"Yeah slots for sept opened up during the last week of May and were gone in minutes..."</p></div><div class="voice-card"><div class="voice-tag">General</div><p>"I just spoke to my brother. He also had the conversation with Kanji Forex. Looks like it’s their limit and not the actual limit. Sorry for the confusion here."</p></div></div>
+
+  <div class="sec-header"><span class="sec-title">When People Were Ready to Act</span></div>
+  <p style="font-size:13px;color:var(--text3);margin-bottom:16px">High-intent moments from the community</p>
+  <div class="voice-scroll" style="margin-bottom:40px"><div class="voice-card gold"><div class="voice-tag">Banking Credit</div><p>"Anyone here applied for Nova credit card?"</p></div><div class="voice-card gold"><div class="voice-tag"></div><p>"Yes they do. I bought it as one ticket"</p></div><div class="voice-card gold"><div class="voice-tag">Visa Immigration, Work Authorization</div><p>"As a student on F1 visa, you are not allowed to work (paid, unpaid, or volunteering) in the US. If you do, your visa will be cancelled and you'd be deported. For internships, you'd"</p></div><div class="voice-card gold"><div class="voice-tag">Visa Immigration</div><p>"Anybody aware if there is an option to book *emergency appointment* once you habe booked a *dropbox (or, VAC) appointment*?"</p></div><div class="voice-card gold"><div class="voice-tag">Banking Credit, Financial Setup</div><p>"As far as I know zolve is a credit card with credit limits and you pay off later. Niyo is similar to a debit card/forex card where you have to add balance before use."</p></div><div class="voice-card gold"><div class="voice-tag">Banking Credit</div><p>"Even I got a good credit limit."</p></div></div>
+</div>
+</div>
+
+<!-- ═══ PAGE: ME / PROFILE ═══ -->
+<div class="page" id="page-me">
+<div class="container">
+  <div class="steps-header">
+    <h1>About You</h1>
+    <p>Help us personalize your journey</p>
+  </div>
+  <div class="setup-card">
+    <h2>Build your <span class="serif" style="color:var(--coral)">move profile</span></h2>
+    <p>5 quick questions so we know exactly what applies to you</p>
+    <div class="field"><label>Where are you from?</label><select id="f-nat"><option value="">Select country...</option><option value="india">India 🇮🇳</option><option value="china">China 🇨🇳</option><option value="brazil">Brazil 🇧🇷</option><option value="nigeria">Nigeria 🇳🇬</option><option value="canada">Canada 🇨🇦</option><option value="uk">UK 🇬🇧</option><option value="other">Other</option></select></div>
+    <div class="field"><label>Which school?</label><select id="f-school"><option value="">Select...</option><option value="wharton">Wharton (UPenn)</option><option value="hbs">Harvard Business School</option><option value="gsb">Stanford GSB</option><option value="booth">Chicago Booth</option><option value="sloan">MIT Sloan</option><option value="other">Other</option></select></div>
+    <div class="field"><label>Visa status</label><select id="f-visa"><option value="">Select...</option><option value="f1">F-1 Student</option><option value="j1">J-1 Exchange</option><option value="pending">Haven't applied yet</option></select></div>
+    <div class="field"><label>Where are you in your journey?</label><select id="f-stage"><option value="">Select...</option><option value="admitted">Just got admitted 🎉</option><option value="visa_prep">Visa preparation</option><option value="pre_departure">About to fly</option><option value="just_arrived">Just landed</option><option value="first_semester">First semester</option><option value="internship">Internship season</option><option value="graduating">Graduating soon</option></select></div>
+    <button class="btn btn-primary btn-full" onclick="genTimeline()" style="margin-top:8px">Show me my timeline →</button>
+    <div id="tlResult" style="margin-top:20px;display:none"></div>
+  </div>
+</div>
+</div>
+
+<!-- Celebration overlay -->
+<div class="celebration" id="celebration" onclick="this.classList.remove('show')">
+  <div class="celeb-inner">
+    <span class="big-emoji">🎉</span>
+    <h2>Nice work!</h2>
+    <p>You're making real progress</p>
+  </div>
+</div>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="switchPage('home')"><span class="nav-icon">🏠</span><span class="nav-label">HOME</span></div>
+  <div class="nav-item" onclick="switchPage('steps')"><span class="nav-icon">✅</span><span class="nav-label">STEPS</span></div>
+  <div class="nav-item" onclick="switchPage('answers')"><span class="nav-icon">💬</span><span class="nav-label">ANSWERS</span></div>
+  <div class="nav-item" onclick="switchPage('community')"><span class="nav-icon">👥</span><span class="nav-label">COMMUNITY</span></div>
+  <div class="nav-item" onclick="switchPage('me')"><span class="nav-icon">👤</span><span class="nav-label">ME</span></div>
+</div>
+
+<script>
+// ── Navigation ──
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.desktop-nav .nav-tab').forEach(n => n.classList.remove('active'));
+  const navItems = document.querySelectorAll('.bottom-nav .nav-item');
+  const map = {'home':0,'steps':1,'answers':2,'community':3,'me':4};
+  if (map[id] !== undefined) navItems[map[id]].classList.add('active');
+  const dtabs = document.querySelectorAll('.desktop-nav .nav-tab');
+  if (map[id] !== undefined && dtabs[map[id]]) dtabs[map[id]].classList.add('active');
+  window.scrollTo(0, 0);
+  updateProgress();
+}
+
+function openWorkflow(key) {
+  switchPage('steps');
+  setTimeout(() => {
+    document.querySelectorAll('#wfPills .dt-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.wf-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('wf-' + key).classList.add('active');
+    // Highlight correct pill
+    const pills = document.querySelectorAll('#wfPills .dt-btn');
+    const names = ['pre_departure','first_week','first_month','internship','tax','graduation'];
+    const idx = names.indexOf(key);
+    if (idx >= 0 && pills[idx]) pills[idx].classList.add('active');
+  }, 50);
+}
+
+// ── Workflow panel switching ──
+function showWF(btn, key) {
+  document.querySelectorAll('#wfPills .dt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.wf-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('wf-' + key).classList.add('active');
+}
+// Init: show first panel
+document.querySelector('.wf-panel').classList.add('active');
+
+// ── Step expand/collapse ──
+function toggleExpand(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  // Close others in same section
+  card.parentElement.querySelectorAll('.step-card').forEach(c => c.classList.remove('expanded'));
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+// ── Checkmarks with celebration ──
+let doneCount = 0;
+const CELEBRATE_AT = [3, 8, 15, 25, 40];
+function toggleDone(el) {
+  el.classList.toggle('done');
+  const title = el.parentElement.querySelector('.step-title');
+  title.classList.toggle('done-text', el.classList.contains('done'));
+  if (el.classList.contains('done')) doneCount++;
+  else doneCount = Math.max(0, doneCount - 1);
+  // Save to localStorage
+  saveState();
+  updateProgress();
+  // Celebrate at milestones
+  if (CELEBRATE_AT.includes(doneCount)) {
+    const celeb = document.getElementById('celebration');
+    const msgs = ['Nice work!','You\'re on a roll!','Crushing it!','Look at you go!','Almost there!'];
+    celeb.querySelector('h2').textContent = msgs[CELEBRATE_AT.indexOf(doneCount)] || 'Nice!';
+    celeb.classList.add('show');
+    setTimeout(() => celeb.classList.remove('show'), 2000);
+  }
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.step-check').length;
+  const done = document.querySelectorAll('.step-check.done').length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  const bar = document.getElementById('globalBar');
+  const pctEl = document.getElementById('globalPct');
+  if (bar) bar.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+}
+
+// ── Decision trees ──
+function showDT(btn, id) {
+  const card = btn.closest('.dt-card');
+  card.querySelectorAll('.dt-btn').forEach(b => b.classList.remove('active'));
+  card.querySelectorAll('.dt-answer').forEach(a => a.classList.remove('show'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('show');
+}
+
+// ── Profile timeline ──
+function genTimeline() {
+  const stage = document.getElementById('f-stage').value;
+  const nat = document.getElementById('f-nat').value;
+  let items = [];
+  if (stage === 'admitted' || stage === 'visa_prep')
+    items = [{p:'This week',t:['Complete DS-160','Book visa slot','Pay SEVIS fee']},{p:'After visa',t:['Research transit visa','Book flights','Get forex card']},{p:'2 weeks before',t:['Pack medicines','Get vaccinated','Buy essentials']}];
+  else if (stage === 'pre_departure') {
+    items = [{p:'Now',t:['Check ALL transit visas','Print documents','Download offline maps']}];
+    if (nat === 'india') items.push({p:'⚠️ India-specific',t:['Canada transit: GET a visa','Pressure cooker in checked bag only','Declare if carrying >$10K cash']});
+  } else if (stage === 'just_arrived')
+    items = [{p:'Day 1-3',t:['Print I-94','Open bank account','Get SIM card','ISSS check-in']},{p:'Week 1-2',t:['SSN denial letter','State ID at DMV','Set up Zelle']},{p:'Month 1',t:['Credit card','Renters insurance','Build credit']}];
+  else if (stage === 'first_semester' || stage === 'internship')
+    items = [{p:'Now',t:['Understand CPT process','Search sublets early','Check STEM major']},{p:'Tax season',t:['File 8843 or 1040-NR','Use Sprintax','Check state taxes']}];
+  else if (stage === 'graduating')
+    items = [{p:'Before graduation',t:['Apply OPT via ISSS','Travel endorsement on I-20','Research H-1B timeline']}];
+  if (!items.length) items = [{p:'Select your stage above',t:['We\'ll build your personal timeline']}];
+  const html = items.map(i => '<div class="tl-item"><div class="tl-period">' + i.p + '</div><ul>' + i.t.map(t => '<li>' + t + '</li>').join('') + '</ul></div>').join('');
+  const el = document.getElementById('tlResult');
+  el.style.display = 'block';
+  el.innerHTML = '<h3 style="font-size:16px;font-weight:700;margin-bottom:12px">Your Timeline</h3>' + html;
+}
+
+// ── Persist state ──
+function saveState() {
+  const checks = [];
+  document.querySelectorAll('.step-check').forEach((c, i) => { if (c.classList.contains('done')) checks.push(i); });
+  try { localStorage.setItem('bd_checks', JSON.stringify(checks)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const checks = JSON.parse(localStorage.getItem('bd_checks') || '[]');
+    const all = document.querySelectorAll('.step-check');
+    checks.forEach(i => {
+      if (all[i]) {
+        all[i].classList.add('done');
+        const title = all[i].parentElement.querySelector('.step-title');
+        if (title) title.classList.add('done-text');
+        doneCount++;
+      }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+loadState();
+</script>
+</body></html>

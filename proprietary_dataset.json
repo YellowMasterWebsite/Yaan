@@ -1,0 +1,848 @@
+{
+  "summary": {
+    "total_messages": 12091,
+    "total_questions": 3486,
+    "total_stressed": 140,
+    "total_commercial": 350
+  },
+  "category_counts": {
+    "work_authorization": 1293,
+    "visa_immigration": 1061,
+    "banking_credit": 415,
+    "tax_compliance": 391,
+    "ssn_id": 390,
+    "travel_logistics": 332,
+    "housing_sublet": 259,
+    "recruiting_career": 228,
+    "financial_setup": 163,
+    "health_medical": 161,
+    "transit_visa": 91
+  },
+  "question_counts_by_category": {
+    "work_authorization": 596,
+    "visa_immigration": 536,
+    "tax_compliance": 205,
+    "ssn_id": 173,
+    "banking_credit": 143,
+    "travel_logistics": 134,
+    "recruiting_career": 127,
+    "health_medical": 70,
+    "housing_sublet": 69,
+    "financial_setup": 60,
+    "transit_visa": 38
+  },
+  "journey_stage_distribution": {
+    "general": 9968,
+    "internship_prep": 696,
+    "post_graduation": 575,
+    "tax_season": 355,
+    "arrival": 157,
+    "first_month": 151,
+    "pre_departure": 113,
+    "first_week": 76
+  },
+  "monthly_volume": {
+    "2022-05": 1,
+    "2022-06": 369,
+    "2022-07": 2147,
+    "2022-08": 1042,
+    "2022-09": 307,
+    "2022-10": 260,
+    "2022-11": 264,
+    "2022-12": 98,
+    "2023-01": 65,
+    "2023-02": 228,
+    "2023-03": 294,
+    "2023-04": 496,
+    "2023-05": 291,
+    "2023-06": 366,
+    "2023-07": 260,
+    "2023-08": 413,
+    "2023-09": 162,
+    "2023-10": 254,
+    "2023-11": 147,
+    "2023-12": 243,
+    "2024-01": 127,
+    "2024-02": 360,
+    "2024-03": 299,
+    "2024-04": 422,
+    "2024-05": 264,
+    "2024-06": 226,
+    "2024-07": 87,
+    "2024-08": 176,
+    "2024-09": 145,
+    "2024-10": 95,
+    "2024-11": 90,
+    "2024-12": 50,
+    "2025-01": 44,
+    "2025-02": 181,
+    "2025-03": 218,
+    "2025-04": 268,
+    "2025-05": 218,
+    "2025-06": 174,
+    "2025-07": 151,
+    "2025-08": 117,
+    "2025-09": 173,
+    "2025-10": 138,
+    "2025-11": 68,
+    "2025-12": 48,
+    "2026-01": 57,
+    "2026-02": 118,
+    "2026-03": 70
+  },
+  "trust_experts": {
+    "visa_immigration": [
+      {
+        "name": "~ Arunavha",
+        "answers": 17
+      },
+      {
+        "name": "~ WVN",
+        "answers": 12
+      },
+      {
+        "name": "~ Nazeer Kamdar",
+        "answers": 11
+      },
+      {
+        "name": "~ Brendan Allan",
+        "answers": 10
+      },
+      {
+        "name": "~ Ankur Kundan Bansal",
+        "answers": 9
+      }
+    ],
+    "transit_visa": [
+      {
+        "name": "~ Ankur Kundan Bansal",
+        "answers": 3
+      }
+    ],
+    "banking_credit": [
+      {
+        "name": "~ D M",
+        "answers": 9
+      },
+      {
+        "name": "~ D",
+        "answers": 7
+      },
+      {
+        "name": "~ Sagar Joshi",
+        "answers": 7
+      },
+      {
+        "name": "~ Ram",
+        "answers": 5
+      },
+      {
+        "name": "~ Alexander Kutovyi",
+        "answers": 5
+      }
+    ],
+    "tax_compliance": [
+      {
+        "name": "~ Arunavha",
+        "answers": 18
+      },
+      {
+        "name": "~ Cristian Navarro",
+        "answers": 6
+      },
+      {
+        "name": "~ Magdalena Carenzo",
+        "answers": 4
+      },
+      {
+        "name": "~ Edwin Huang",
+        "answers": 4
+      },
+      {
+        "name": "~ Aleesha J",
+        "answers": 3
+      }
+    ],
+    "ssn_id": [
+      {
+        "name": "~ Sagar Joshi",
+        "answers": 11
+      },
+      {
+        "name": "~ Magdalena Carenzo",
+        "answers": 6
+      },
+      {
+        "name": "~ Ram",
+        "answers": 5
+      },
+      {
+        "name": "~ WVN",
+        "answers": 5
+      },
+      {
+        "name": "~ Varun Parikh",
+        "answers": 4
+      }
+    ],
+    "housing_sublet": [
+      {
+        "name": "~ Aditya Varma",
+        "answers": 25
+      },
+      {
+        "name": "~ Nikita Gupta",
+        "answers": 8
+      },
+      {
+        "name": "~ Srishti Gupta",
+        "answers": 6
+      },
+      {
+        "name": "~ Riya Goel",
+        "answers": 5
+      },
+      {
+        "name": "~ Jatin Batra",
+        "answers": 3
+      }
+    ],
+    "work_authorization": [
+      {
+        "name": "~ WVN",
+        "answers": 48
+      },
+      {
+        "name": "~ Ankur Bhargava",
+        "answers": 24
+      },
+      {
+        "name": "~ Sagar Joshi",
+        "answers": 23
+      },
+      {
+        "name": "~ Nazeer Kamdar",
+        "answers": 22
+      },
+      {
+        "name": "~ Arunavha",
+        "answers": 11
+      }
+    ],
+    "travel_logistics": [
+      {
+        "name": "~ Abrajeedhan R S",
+        "answers": 6
+      },
+      {
+        "name": "~ Abrajeedhan",
+        "answers": 6
+      },
+      {
+        "name": "~ Ambrish Pratap Singh",
+        "answers": 4
+      },
+      {
+        "name": "~ Ashima Saxena",
+        "answers": 4
+      },
+      {
+        "name": "~ Rohan Barai",
+        "answers": 4
+      }
+    ],
+    "financial_setup": [
+      {
+        "name": "~ D M",
+        "answers": 3
+      }
+    ],
+    "health_medical": [
+      {
+        "name": "~ Priyanshi Manya",
+        "answers": 7
+      },
+      {
+        "name": "~ Leticia R. Cavalcanti",
+        "answers": 4
+      },
+      {
+        "name": "~ Nikhil",
+        "answers": 3
+      },
+      {
+        "name": "~ Abrajeedhan R S",
+        "answers": 3
+      }
+    ],
+    "recruiting_career": [
+      {
+        "name": "~ WVN",
+        "answers": 10
+      },
+      {
+        "name": "~ Sagar Joshi",
+        "answers": 8
+      },
+      {
+        "name": "~ Nazeer Kamdar",
+        "answers": 3
+      },
+      {
+        "name": "~ Albert Lo",
+        "answers": 3
+      }
+    ]
+  },
+  "sample_questions": {
+    "visa_immigration": [
+      "Anyone trying for Dropbox appointment today?",
+      "Does anyone have the link to join telegram group for info re visa slots ?",
+      "Hey! Is there a WhatsApp group for updates on VISA slots?",
+      "Does anyone know whether a transit visa is required for moving between terminals 1 and 3 at Abu Dhabi airport? If anyone has flown Etihad in the past pls DM",
+      "Hello - Is there anyone is the group who is planning to transfer or has already transferred their school after receiving F1 from another school?",
+      "I see and so your validity is obviously from the day you get the visa! Right?",
+      "Also probably a naive question but is this 5 month duration a continous period or is 5 total over the period of your 5 year f1 visa??",
+      "Hey - I have been struggling to get an appointment. Wanted to check - when was the latest someone managed to get both vac and vi? Also, any clarity on when further slots will open up for July?",
+      "Anybody aware if there is an option to book *emergency appointment* once you habe booked a *dropbox (or, VAC) appointment*?",
+      "Hey guys, a quick question. Once the visa gets approved, do you need to be present at the specified address to collect the stamped passport? I am actually travelling for a week after my visa appointme"
+    ],
+    "banking_credit": [
+      "Anyone here applied for Nova credit card?",
+      "Does anyone have thoughts about Zolve and Niyo and which is a better option to go ahead with?",
+      "Did you get the zolve card?",
+      "Hi, can someone me out with a Niyo card related query?",
+      "Hi guys, small question. How much one should load on forex card taken in india? I intend to have zolve credit card once i reach usa.",
+      "Did anyone else face CKYC issues in opening a Niyo account?",
+      "Talking about Niyo Global card, is it possible to get that delivered in the US?",
+      "Who else is planning to open a NIYO account?",
+      "What are typical markups for niyo global?",
+      "Also, does anyone have a direct contact of someone at Niyo? I tried livechat but no one responds"
+    ],
+    "transit_visa": [
+      "Does anyone know whether a transit visa is required for moving between terminals 1 and 3 at Abu Dhabi airport? If anyone has flown Etihad in the past pls DM",
+      "Anyone transiting to us via south korea? Do we need transit visa?",
+      "Are you sure? Because on Google it shows no transit visa for less than 24 hrs between two inter connecting flights .",
+      "Are you sure about Canada? Because apparently on the Canadian website it only allows passport holders of a handful of countries to travel without transit. Also, my flight is not through Toronto( an ap",
+      "Has anyone traveled or planning to travel through Finland? I am not getting clarity on their transit visa requirement.",
+      "How much does a transit visa in UK cost?",
+      "Can anyone help me get in touch with Visa Agent? I need help on a transit visa for Canada",
+      "Does anyone know if Germany needs a transit visa?",
+      "Do we need transit visa for London,UK in BA flights if we have to change terminals?",
+      "Hi, is anyone traveling through Saudi? I booked this flight very last minute and seems like they need a transit visa. And females can't travel alone \ud83d\ude05"
+    ],
+    "travel_logistics": [
+      "Does anyone know whether a transit visa is required for moving between terminals 1 and 3 at Abu Dhabi airport? If anyone has flown Etihad in the past pls DM",
+      "If it's the same PNR, will your baggage be checked in till the destination or till the port of entry and we will need to collect it as the customs will be there?",
+      "I am getting a slot on 5th for visa interview. When should I plan booking a flight",
+      "Are you sure about Canada? Because apparently on the Canadian website it only allows passport holders of a handful of countries to travel without transit. Also, my flight is not through Toronto( an ap",
+      "Has anyone faced the problems with customs when taking Cooker, cooking pan,tawa, ghee to US",
+      "Do they really check the weight of the carry-on baggage?",
+      "Anyone who's flown Etihad and knows how stringent they are in terms of weighing the cabin baggage? Also is 1 bag (7 kg) only allowed or 2 (total 7 kg) permitted as well? Thanks in advance :)",
+      "Can we take a separate laptop bag along with our cabin baggage in Qatar airways?",
+      "Guys any clue how strict the immigration folks are about the entry date? my I20 says earliest admission date's 10 July but my flight is for 8th July.. so do I travel on a student visa or tourist visa ",
+      "which flight ?"
+    ],
+    "health_medical": [
+      "Is this true for even general medicines like Paracetamol etc? Or only for antibiotics and such",
+      "Hi everyone! Have any of you gotten a doctor certificate at Chennai for your MMR vaccination to submit to school ?",
+      "Has anyone travelled recently with medicines? Do they ask anything/stop you for prescriptions?",
+      "Does anyone has a sample of how the prescription note for medicines should look like - as in what all information should it contain - name, ailment, dosage? Also i read that we are allowed 3 months wi",
+      "Can someone pls throw some light on this. I have many medicines to be carried along",
+      "When I visited my doctor yesterday, he mentioned he could write only about 7 medicines and prescribed them for a month. He said it could cause an issue if it is more than 7. Is that true ?",
+      "Hey, do we need prescription for these as well?",
+      "Can someone share the list of documents (print + online) essential to carry while travelling from India to US (including passport, photographs, i20, SEVIS, vaccination certificates, prescriptions etc.",
+      "Can anyone with an immunisation Certificate for MMR, Varicella, Hep-B, etc please drop me a DM?",
+      "Has anyone taken health insurance from Student cover?"
+    ],
+    "financial_setup": [
+      "Hey folks! Anyone choosing between Juno-Earnest and Discover for US co-signer loan?",
+      "Does that mean, AT&T or Veri on should be preferred over Mint?",
+      "Hi guys, small question. How much one should load on forex card taken in india? I intend to have zolve credit card once i reach usa.",
+      "will you transfer only the cash or also the money in the forex?",
+      "What mode of transfer did you use ? Cuz the TT selling rate for customers in SBI is generally 1/2 Rs more than the exchange rate is what I saw",
+      "Regarding forex cards/ niyo etc, do anyone have any experience with using them at ATMs to withdraw cash? What were the charges? I know that there can be atm access charge, non network surcharge and it",
+      "Can you elaborate on the charges in icici forex?",
+      "I had to plans to go for ICICI forex. So you don't recommend it ?",
+      "Has anyone used Ellis to transfer money from India to US bank account? It apparently has zero transfer fees for international wire transfers",
+      "Guys in US, are you guys facing issues of hold transactions here? I have no idea why my forex is always debited twice -- once for hold and once for purchase amount. Not just this, all my uber transact"
+    ],
+    "housing_sublet": [
+      "My sister is looking for a place in NYC for 2 weeks (12th -25th july) Her budget is 1000 USD. If anyone has a place for sublet/any leads, please let me know.",
+      "Has anyone moved into their apartment and purchased a new mattress? Which one did you go for and whats your review?",
+      "Hey. Is there anyone from NYU Stern who is planning to sublet their spot over the summer? Please DM me! I would be interested in taking the space :)",
+      "Hello, anyone subletting their place over the summer in Chicago? Let me know! Thanks!",
+      "Anyone subletting in Palo Alto and surrounding areas from mid June to mid august?",
+      "Anyone subletting in NYC?",
+      "Anyone subletting in San Jose ?",
+      "Anyone subletting in Chicago?",
+      "Hey, does anyone have any leads for an apartment rental in Cupertino for 3-months?",
+      "If anyone is subletting room/appartment in Princeton, New Jersey this summer, let me know!"
+    ],
+    "work_authorization": [
+      "Any insights about which cellular plan to opt for? And anything specific to Washington DC? Should we buy individually, or better to club with someone? I am going to Georgetown for MBA.",
+      "Hi - anyone here who has ever lost their EAD and is happy to chat or knows someone who might have lost it and can put me in touch? Thanks in advance!",
+      "How soon can I expect to get my EAD if I apply for premium EAD processing?",
+      "Anyone here who is yet to apply for EAD?",
+      "Hi anyone applying for h1b visa application through consular notification process?",
+      "Any founders on OPT that I can connect with? Please DM! Thanks in advance.",
+      "Hey guys, did anyone travel back to India on F1 OPT? If yes, how was your experience with immigration? Please DM. Thanks!",
+      "Hi All! Asking for a friend...has anyone faced an issue with wrong approval dates on STEM OPT EAD card due to USCIS error?",
+      "Anyone who got their standard EAD approval in the last 1 or 2 weeks? Have an urgent question about card delivery timelines. Pls DM, thanks!",
+      "Anyone having any luck with booking slots for h1b visa?"
+    ],
+    "ssn_id": [
+      "Which credit card without SSN number requirement are u guys planning to take?  Have heard of Zolve a lot but are there any better options available?",
+      "@\u2068~D M\u2069 - Is juno only for US based students with SSN?",
+      "And do they provide credit card without the SSN or US credit history?",
+      "For postpaid sims do we need an SSN?",
+      "Anyone who had applied for SSN , but facing a very long delay?",
+      "Hey did anyone ever figure out how to connect SSN to Zolve credit card to get the credit history reported?",
+      "I assume our ID/Drivers' license expiry date will be based on the date shown on i94, right?",
+      "Hey for the social security number, what\u2019s the easier way to get that letter of ineligibility?",
+      "Has anyone used a bank statement (or letter about a new account) as one of the two proofs of address for the ID? Penn had it as an option but I don\u2019t think it was on the official PennDot list",
+      "For anyone who applied for i94 in advance of entering the country, who did you list for US contact - someone who works at penn?"
+    ],
+    "tax_compliance": [
+      "For international students who have availed student loans in USD from US, are they supposed to enter related details (I guess Form 1095 or such doc issued by the lender) while filing taxes? Or, not re",
+      "Another question: did anyone convert their Indian savings account to nre/nro account as students? How does the tax liability change?",
+      "As a nonresident alien (which most of us), can you get the $2500 tax deduction for student loan repayments?",
+      "Has anyone claimed a tax refund at the airport on electronics bought in the US as a tourist?",
+      "For international students who have availed student loans in USD from US, are they supposed to enter related details (I guess Form 1095 or such doc issued by the lender) while filing taxes? Or, not re",
+      "Anyone attending the webinar on tax for nonresidents in the US? Would appreciate the notes since I have a conflicting schedule \ud83e\udef6",
+      "For all i ternationals with 1Y F1 visa: whats your plan in which country to apply for new visa? The underlying question is which US embassies now accept visa apps from non-residents.",
+      "Hey all - has anyone looked at having a tax accountant? I don\u2019t want to inadvertently break any laws!",
+      "Do you have any US income streams? Tax deadlines are in April so I suspect you can leave it this year.",
+      "But this is for US tax  right? We also need to do one for our country of residence, is that also part of the service?"
+    ],
+    "recruiting_career": [
+      "Hey all, hope you\u2019re having a great summer! Has anyone here worked with a Credit Union in the US or knows someone who has? Would love to learn more about the space. Please DM! Also this is part of my ",
+      "Hi guys does anyone know if we can travel to india while doing remote internship if your employer is ready ?",
+      "Hey all, hope you\u2019re having a great summer! Has anyone here worked with a Credit Union in the US or knows someone who has? Would love to learn more about the space. Please DM! Also this is part of my ",
+      "For the recruitment info sessions that  are recorded, how can we access those recordings?",
+      "Do we know when we start classes in January and when is the banking/consulting focused recruiting period?",
+      "Folks, anyone here currently doing an internship/fellowship/program with a US company to whom I could ask a couple questions?",
+      "Has anyone found a way to do an in semester internship in their first year ?",
+      "Does anybody know if we can do our summer internship in Canada with an F1 visa from the US?",
+      "Folks, when I'm answering this question on an internship application, is it a yes or a no if I'm on an F1 visa?",
+      "How have folks answered the question \u201cwhat is your immigration max-out date\u201d on internship applications?"
+    ]
+  },
+  "stress_signals": [
+    {
+      "sender": "~ Ashima Saxena",
+      "text": "Hey - I have been struggling to get an appointment. Wanted to check - when was the latest someone managed to get both vac and vi? Also, any clarity on when further slots will open up for July?",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Naidile Murali",
+      "text": "Did you get denied?",
+      "stage": "general"
+    },
+    {
+      "sender": "\u202a+91\u00a094949\u00a048518\u202c",
+      "text": "Long time back. It was on Feb 11th but there isn't a fixed number of days within which you would receive. I was worried then that it was taking quite long but nothing to worry!",
+      "stage": "general"
+    },
+    {
+      "sender": "Tulika Jatrele",
+      "text": "[6/29/22, 11:06:56 PM] ~ Pooja Rai: Yes you need a transit visa even if you don\u2019t leave the airport at Canada. The transit visa waiver is not for Indian passport holders. I was denied boarding just la",
+      "stage": "arrival"
+    },
+    {
+      "sender": "~ Pujun Bhatnagar",
+      "text": "+1 to what Pooja said. Was flying to France with transit in Canada on Air Canada. Was denied boarding and I took another flight.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Nikhil",
+      "text": "This is where it gets confusing as paracetamol is over the countereven there I think?",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Mervyn Pereira",
+      "text": "Yeah slots for sept opened up during the last week of May and were gone in minutes...",
+      "stage": "general"
+    },
+    {
+      "sender": "You",
+      "text": "I just spoke to my brother. He also had the conversation with Kanji Forex. Looks like it\u2019s their limit and not the actual limit. Sorry for the confusion here.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Saurabh",
+      "text": "Rejected or in administrative processing?",
+      "stage": "general"
+    },
+    {
+      "sender": "\u202a+91\u00a080176\u00a015919\u202c",
+      "text": "Rejected",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Harkrit",
+      "text": "For rejected applicants they will open slots in mid aug",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Jeet Parekh",
+      "text": "Even transferwise is using the bank. So many people are scamming just like upi scam are using this bank and hence the confusion.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Rohan Barai",
+      "text": "Thank you for sharing! I was struggling to get in touch with SA. Also can you please share the link? I want to check if there is something additional mentioned about country restrictions",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Pooja Rai",
+      "text": "Hi, is anyone traveling through Saudi? I booked this flight very last minute and seems like they need a transit visa. And females can't travel alone \ud83d\ude05",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Aman",
+      "text": "Definitely TSA recommended. Plus, always lock your bags and if you feel somebody has opened your bag during the transit - please inform the airport authorities asap. Somebody might slip in something i",
+      "stage": "arrival"
+    },
+    {
+      "sender": "~ Vibhansh",
+      "text": "Oh then it must have been a one time thing. I was really worried going with Niyo after yesterday. Thanks all! This helped.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ D",
+      "text": "Guys I wanna stress again that the Zolve offer is ONLY for IMC members.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Nikhil",
+      "text": "Urgent question. Does anyone know if we can do currency conversion in the airport?",
+      "stage": "arrival"
+    },
+    {
+      "sender": "~ Akshaj Nayak",
+      "text": "Guys is it possible to buy 3rd party insurance for baggage? I have a layover at Heathrow and I\u2019m worried, considering the labour shortages.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Nikhil",
+      "text": "And you don't want to do last minute running around.... Especially if you are running late",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Nikhil",
+      "text": "Got it confused",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Robin",
+      "text": "My selfie was getting rejected and when I asked the reason they gave the following response:",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Saurabh Mishra \ud83e\uddff",
+      "text": "Zolve account money transfers take upto 7 days. And sometimes it's getting rejected. I am being charged undisclosed sums by both zolve and my Indian banks.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Aniket Aggarwal",
+      "text": "is anyone at IGI t3 right now? Urgent",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Ruhi",
+      "text": "So was a little confused.",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Riya Goel",
+      "text": "Anyone here subletting in Chicago or knows of someone else doing that? Need to finalise a place for the summer asap!",
+      "stage": "internship_prep"
+    },
+    {
+      "sender": "~ Deepanshi\ud83d\udc81\u200d\u2640\ufe0f",
+      "text": "\ud83c\udf0d D\ufeffid you recently move to the US? Is it getting too overwhelming for you? Let's talk! \ud83e\udd1d",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Kanika Rana",
+      "text": "I am a part of the organizing committee at Ross for climatecap! Loooking forward to hosting you guys! Please feel free to reach out in case of any confusion. And do msg when you reach AA! Happy to mee",
+      "stage": "general"
+    },
+    {
+      "sender": "~ Ramya",
+      "text": "Hi guys, looking for a sublet in DC/ Arlington. My lease fell through at the last minute. Im looking for a place from 7th June to the 18th of August. Please DM if you have any leads.",
+      "stage": "internship_prep"
+    },
+    {
+      "sender": "~ Deepanshi\ud83d\udc81\u200d\u2640\ufe0f",
+      "text": "\ud83c\udf0d D\ufeffid you recently move to the US? Is it getting too overwhelming for you? Let's talk! \ud83e\udd1d",
+      "stage": "general"
+    }
+  ],
+  "commercial_moments": [
+    {
+      "sender": "~ Surbhi",
+      "text": "Anyone here applied for Nova credit card?",
+      "cats": [
+        "banking_credit"
+      ]
+    },
+    {
+      "sender": "\u202a+91\u00a099200\u00a013151\u202c",
+      "text": "Yes they do. I bought it as one ticket",
+      "cats": []
+    },
+    {
+      "sender": "~ Rossy Coutinho",
+      "text": "As a student on F1 visa, you are not allowed to work (paid, unpaid, or volunteering) in the US. If you do, your visa will be cancelled and you'd be deported. For internships, you'd have to attain an E",
+      "cats": [
+        "visa_immigration",
+        "work_authorization"
+      ]
+    },
+    {
+      "sender": "~ Ankur Kundan Bansal",
+      "text": "Anybody aware if there is an option to book *emergency appointment* once you habe booked a *dropbox (or, VAC) appointment*?",
+      "cats": [
+        "visa_immigration"
+      ]
+    },
+    {
+      "sender": "~ Niraj D'Souza",
+      "text": "As far as I know zolve is a credit card with credit limits and you pay off later. Niyo is similar to a debit card/forex card where you have to add balance before use.",
+      "cats": [
+        "banking_credit",
+        "financial_setup"
+      ]
+    },
+    {
+      "sender": "You",
+      "text": "Even I got a good credit limit.",
+      "cats": [
+        "banking_credit"
+      ]
+    },
+    {
+      "sender": "~ Ashima Saxena",
+      "text": "Hi this is question for those who applied for emergency appointment. The approval has a deadline mentioned for booking an appointment until that date.",
+      "cats": []
+    },
+    {
+      "sender": "~ Niraj D'Souza",
+      "text": "Same here, delivered on the 2nd day",
+      "cats": []
+    },
+    {
+      "sender": "~ vj",
+      "text": "If it helps, Makemytrip mentions on its website if transit visa is required or not...search for flights for the date you booked and under the airlines and time you have booked your flight, check if th",
+      "cats": [
+        "visa_immigration",
+        "transit_visa",
+        "travel_logistics"
+      ]
+    },
+    {
+      "sender": "~ Ajay",
+      "text": "It took me 5 days to get delivered a physical card",
+      "cats": []
+    },
+    {
+      "sender": "You",
+      "text": "Talking about Niyo Global card, is it possible to get that delivered in the US?",
+      "cats": [
+        "banking_credit"
+      ]
+    },
+    {
+      "sender": "~ Priyanshi Manya",
+      "text": "I was told that you can get it delivered to your Indian address and then ask your family to securely send it in a package.",
+      "cats": []
+    },
+    {
+      "sender": "~ Ruhi",
+      "text": "Has anyone applied for the IDP?",
+      "cats": []
+    },
+    {
+      "sender": "~ Ayush Srivastava",
+      "text": "Hey do mobile phones bought in India (eg: Oneplus, iPhone, Samsung etc) work in US?",
+      "cats": []
+    },
+    {
+      "sender": "~ vj",
+      "text": "Check if mobile phone u bought in india supports 4g bands 2,4,5,12....u can use gsmarena website for phone network bands",
+      "cats": []
+    },
+    {
+      "sender": "You",
+      "text": "And, why I am emphasising on taking one from India is because of the input/output difference. *Sometimes*, it doesn\u2019t work well with appliances bought in India. So, I prefer taking it from the local m",
+      "cats": []
+    },
+    {
+      "sender": "~ Abrajeedhan R S",
+      "text": "@ all apple users : if you have been using iPhone in India for quite sometime, you might wanna shift country to USA with a US payment mode (if you wanna use the same Apple ID) If you have Applecredit ",
+      "cats": []
+    },
+    {
+      "sender": "You",
+      "text": "Or, create another ID based out of US if you\u2019ve running subscriptions.",
+      "cats": []
+    },
+    {
+      "sender": "~ Pooja Rai",
+      "text": "Hi, is anyone traveling through Saudi? I booked this flight very last minute and seems like they need a transit visa. And females can't travel alone \ud83d\ude05",
+      "cats": [
+        "visa_immigration",
+        "transit_visa",
+        "travel_logistics"
+      ]
+    },
+    {
+      "sender": "~ vj",
+      "text": "if u bought a laptop with preinstalled windows, then u might have got a windows installation disc...use that to troubleshoot or in the worst case reinstall OS...your files and documents will be saved ",
+      "cats": []
+    },
+    {
+      "sender": "~ Rishab",
+      "text": "Guys who've applied for Zolve credit card, what credit limit are you getting?",
+      "cats": [
+        "banking_credit"
+      ]
+    },
+    {
+      "sender": "~ Ankur Kundan Bansal",
+      "text": "Just FYI: About the Indian devices, unless so.eone has specifically experienced otherwise, I think most Indian devices work in US too.. I was in US as recently as April 2022, and my Indian charger and",
+      "cats": []
+    },
+    {
+      "sender": "~ Shashwat",
+      "text": "I had applied for niyo global forex and recieved today. Keeping the icic Forex as a backup card.",
+      "cats": [
+        "banking_credit",
+        "financial_setup"
+      ]
+    },
+    {
+      "sender": "You",
+      "text": "I said no document is required... i bought one T mobile sim and starting a magenta Sim Family... plan\ud83d\ude00",
+      "cats": []
+    },
+    {
+      "sender": "~ Rishab",
+      "text": "Nothing possible for those of us who got our credit card approved, I'm assuming?",
+      "cats": [
+        "banking_credit"
+      ]
+    },
+    {
+      "sender": "~ D",
+      "text": "\"\ud83d\udc4d\" for those who maybe got CC approved, but not issued",
+      "cats": []
+    },
+    {
+      "sender": "~ gupvat",
+      "text": "Anyone who bought Lyca sim in India?",
+      "cats": []
+    },
+    {
+      "sender": "~ Sajal Dixit",
+      "text": "What about those who already signed up ? How to get related advantages.",
+      "cats": []
+    },
+    {
+      "sender": "~ Rohan Parekh",
+      "text": "What about people who have already credit cards approved but haven't initiated the process of getting them delivered?",
+      "cats": [
+        "banking_credit"
+      ]
+    },
+    {
+      "sender": "~ Nikhil",
+      "text": "Have you used them? Also when do we pay for it? at the time of booking or when the cash gets delivered?",
+      "cats": []
+    }
+  ],
+  "top_contributors": [
+    {
+      "name": "~ WVN",
+      "total_answers": 82
+    },
+    {
+      "name": "~ Sagar Joshi",
+      "total_answers": 63
+    },
+    {
+      "name": "~ Arunavha",
+      "total_answers": 50
+    },
+    {
+      "name": "~ Nazeer Kamdar",
+      "total_answers": 45
+    },
+    {
+      "name": "~ Ankur Bhargava",
+      "total_answers": 35
+    },
+    {
+      "name": "~ Magdalena Carenzo",
+      "total_answers": 28
+    },
+    {
+      "name": "~ Brendan Allan",
+      "total_answers": 27
+    },
+    {
+      "name": "~ Abrajeedhan R S",
+      "total_answers": 26
+    },
+    {
+      "name": "~ Leticia R. Cavalcanti",
+      "total_answers": 26
+    },
+    {
+      "name": "~ Aditya Varma",
+      "total_answers": 25
+    },
+    {
+      "name": "~ Stephan R",
+      "total_answers": 22
+    },
+    {
+      "name": "~ Ankur Kundan Bansal",
+      "total_answers": 18
+    },
+    {
+      "name": "~ Varun Parikh",
+      "total_answers": 18
+    },
+    {
+      "name": "~ Akshay",
+      "total_answers": 15
+    },
+    {
+      "name": "~ Cristian Navarro",
+      "total_answers": 15
+    },
+    {
+      "name": "~ Ananya Tandon-Verma",
+      "total_answers": 15
+    },
+    {
+      "name": "~ Narmin Aydamirova",
+      "total_answers": 15
+    },
+    {
+      "name": "~ D M",
+      "total_answers": 14
+    },
+    {
+      "name": "~ Sonia",
+      "total_answers": 14
+    },
+    {
+      "name": "~ Alexander Kutovyi",
+      "total_answers": 14
+    }
+  ]
+}
